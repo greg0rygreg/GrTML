@@ -28,6 +28,9 @@ var Manifest: Dictionary = {
   "semver": [0,0,0],
   "description": "Mod Description Here. List what you can do with it"
 }
+## Same as [code]Modloader.Logging[/code]
+var Logging := Modloader.Logging
+
 ## Same as [code]get_tree().root[/code]
 @onready var Root := get_tree().root
 ## The folder where your mod lives

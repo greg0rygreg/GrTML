@@ -57,7 +57,7 @@ func _ready() -> void:
   # signal shenanigans
   mod_loaded.connect(func(mod: Mod): loadedmods[mod.Manifest.codename] = mod)
   mod_unloaded.connect(func(mod: Mod): mod.queue_free())
-  all_done.connect(loadedmods.make_read_only.call)
+  all_done.connect(func(): loadedmods.make_read_only())
 
   # check for null mods folder
   if _modsfolder == null:
@@ -111,7 +111,7 @@ func _ready() -> void:
   # check for conflicts
   var tounload: Array[String]
   for mod: Mod in loadedmods.values():
-    for conflict: String in mod.Manifest.conflict:
+    for conflict: String in mod.Manifest.get("conflict", []):
       if conflict in loadedmods:
         Logging.write("%s conflicts with %s; first removed" % [conflict, mod.Manifest.codename], Manifest, Logging.Levels.ERROR)
         tounload.append(conflict)
