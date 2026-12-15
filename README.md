@@ -1,3 +1,6 @@
+>[!WARNING]
+> This version of GTML is no longer being maintained
+
 # GTML (G.T. Greg Modloader) Mono Version
 GTML for C# enthusiasts
 
