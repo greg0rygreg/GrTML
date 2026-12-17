@@ -53,7 +53,7 @@ func _ready() -> void:
     Logging.write("No Mods is enabled; initialization skipped", manifest, Logging.Levels.WARNING)
     return
 
-  Logging.write("Started", manifest, Logging.Levels.DEBUG)
+  Logging.write("Hello world! Mods directory is currently set to %s" % MODS_DIR, manifest, Logging.Levels.DEBUG)
 
   # signal shenanigans
   mod_loaded.connect(func(mod: Mod): loadedmods[mod.manifest.codename] = mod)
