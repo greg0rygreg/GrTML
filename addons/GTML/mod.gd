@@ -21,17 +21,18 @@ extends Node
 class_name Mod
 
 ## The manifest of your mod, automatically set by GTML
-var Manifest: Dictionary = {
+var manifest: Dictionary = {
   "name": "Mod Name Here",
-  "author": "Author Name(s) Here",
-  "codename": "ModNameHere-AuthorNamesHere",
+  "author": "Team or Author Name Here",
+  "codename": "TeamOrAuthorNameHere-ModNameHere",
   "semver": [0,0,0],
-  "description": "Mod Description Here. List what you can do with it"
+  "description": "Mod Description Here. List what you can do with it",
+  "conflicts": []
 }
 ## Same as [code]Modloader.Logging[/code]
 var Logging := Modloader.Logging
 
 ## Same as [code]get_tree().root[/code]
-@onready var Root := get_tree().root
+@onready var troot := get_tree().root
 ## The folder where your mod lives
-@onready var MyFolder: String = get_script().resource_path.get_base_dir()
+@onready var mod_folder: String = get_script().resource_path.get_base_dir()

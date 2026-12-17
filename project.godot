@@ -17,7 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Modloader="*uid://x2adaftmgw4h"
+Modloader="*res://addons/GTML/modloader.gd"
 
 [display]
 
@@ -27,6 +27,10 @@ window/stretch/aspect="expand"
 [dotnet]
 
 project/assembly_name="Greg Modloader test project"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/GTML/plugin.cfg")
 
 [physics]
 
