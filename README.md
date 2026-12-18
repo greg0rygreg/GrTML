@@ -4,7 +4,7 @@
 
 # why?
 Because then i know exactly how it works  
-So now i only spend a few days developing an obscure issue instead of a few hours learning the basics of GML...
+So now i only spend a few days fixing an obscure issue instead of a few hours learning the basics of GML...
 
 # [Using GrTML](https://github.com/greg0rygreg/GTML/wiki)
 right there bro
