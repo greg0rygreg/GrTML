@@ -1,4 +1,4 @@
-<h1> <img src="addons/GrTML/icon.png" width=36 align=center /> GrTML (Gregory Thedore's Mod Loader) </h1>
+<h1> <img src="addons/GrTML/icon.png" width=32 align=center /> GrTML (Gregory Thedore's Mod Loader) </h1>
 
 <p/> Barebones-ish modloader for Godot i made as an alternative to learning [this](https://wiki.godotmodding.com/)
 
