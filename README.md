@@ -1,12 +1,13 @@
-# GTML (G.T. Greg Modloader)
-Barebones-ish modloader for Godot (made by G.T. Greg of couse)
+# GrTML (Gregory Thedore's Mod Loader)
+Barebones-ish modloader for Godot i made as an alternative to learning [this](https://wiki.godotmodding.com/)
 
 # why?
-I refuse to read and know [allat](https://wiki.godotmodding.com/)
+Because then i know exactly how it works  
+So now i only spend a few days developing an obscure issue instead of a few hours learning the basics of GML...
 
-# Using GTML...
+# Using GrTML...
 The wiki exists ❤️
 
 # TODO
 - [X] [How-to's](https://github.com/greg0rygreg/GTML/wiki)
-- [ ] ~~Dependencies (**low priority**, you can do `await Modloader.all_done` before checking for dependencies)~~ Unneeded
+- [ ] ~~Dependencies (**low priority**, you can do `await GrTML.all_done` before checking for dependencies)~~ Unneeded
