@@ -1,6 +1,6 @@
 <h1> <img src="addons/GrTML/icon.png" width=36> GrTML (Gregory Thedore's Mod Loader)
-<br>
-Barebones-ish modloader for Godot i made as an alternative to learning [this](https://wiki.godotmodding.com/)
+
+<p> Barebones-ish modloader for Godot i made as an alternative to learning [this](https://wiki.godotmodding.com/)
 
 # why?
 Because then i know exactly how it works  
