@@ -10,14 +10,14 @@ config_version=5
 
 [application]
 
-config/name="Greg Modloader test project"
+config/name="GrTML test project"
 run/main_scene="uid://bkn3dpujfb01j"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
-Modloader="*res://addons/GTML/modloader.gd"
+GrTML="*res://addons/GrTML/modloader.gd"
 
 [display]
 
@@ -30,7 +30,7 @@ project/assembly_name="Greg Modloader test project"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/GTML/plugin.cfg")
+enabled=PackedStringArray("res://addons/GTML/plugin.cfg", "res://addons/GrTML/plugin.cfg")
 
 [physics]
 

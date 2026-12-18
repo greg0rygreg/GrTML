@@ -1,4 +1,4 @@
-## Mod class used for G.T. Greg Modloader
+## Mod class used for Gregory Thedore's Mod Loader
 ##
 ## Folder format:
 ## [codeblock lang=text]
@@ -18,9 +18,9 @@
 ## [/codeblock]
 ## Clarification: [code]icon.png[/code] and [code]assetX.YZW[/code] are optional (handled by the game and by the mod, respectively), [code]main.gd[/code] and [code]manifest.json[/code] are required (both handled by the modloader)
 extends Node
-class_name Mod
+class_name GrTM
 
-## The manifest of your mod, automatically set by GTML
+## The manifest of your mod, automatically set by GrTML
 var manifest: Dictionary = {
   "name": "Mod Name Here",
   "author": "Team or Author Name Here",
@@ -29,8 +29,8 @@ var manifest: Dictionary = {
   "description": "Mod Description Here. List what you can do with it",
   "conflicts": []
 }
-## Same as [code]Modloader.Logging[/code]
-var Logging := Modloader.Logging
+## Same as [code]GrTML.Logging[/code]
+var Logging := GrTML.Logging
 
 ## Same as [code]get_tree().root[/code]
 @onready var troot := get_tree().root

@@ -1,4 +1,4 @@
-@icon("res://addons/GTML/icon.png")
+@icon("res://addons/GrTML/icon.png")
 extends Node
 
 # configurables
@@ -10,18 +10,18 @@ const MODS_DIR: String = "user://mods"
 
 # code
 const manifest: Dictionary = {
-  "name": "G.T. Greg Modloader",
+  "name": "Gregory Thedore\'s Modloader",
   "author": "greg0rygreg",
-  "codename": "greg0rygreg-GTML",
+  "codename": "greg0rygreg-GrTML",
   "semver": [0,6,0],
   "description": "Barebones-ish modloader for Godot"
 }
-var loadedmods: Dictionary[String, Mod]
+var loadedmods: Dictionary[String, GrTM]
 var _modsfolder := DirAccess.open(MODS_DIR)
 
 signal all_done
-signal mod_loaded(mod: Mod)
-signal mod_unloaded(mod: Mod)
+signal mod_loaded(mod: GrTM)
+signal mod_unloaded(mod: GrTM)
 
 ## Logging class used for logging things to the console
 class Logging:
@@ -50,14 +50,14 @@ func _ready() -> void:
 
   # check for no mods mode
   if "--no-mods" in OS.get_cmdline_user_args():
-    Logging.write("No Mods is enabled; initialization skipped", manifest, Logging.Levels.WARNING)
+    Logging.write("No Mods enabled :(", manifest, Logging.Levels.DEBUG)
     return
 
   Logging.write("Hello world! Mods directory is currently set to %s" % MODS_DIR, manifest, Logging.Levels.DEBUG)
 
   # signal shenanigans
-  mod_loaded.connect(func(mod: Mod): loadedmods[mod.manifest.codename] = mod)
-  mod_unloaded.connect(func(mod: Mod): mod.queue_free())
+  mod_loaded.connect(func(mod: GrTM): loadedmods[mod.manifest.codename] = mod)
+  mod_unloaded.connect(func(mod: GrTM): mod.queue_free())
   all_done.connect(func(): loadedmods.make_read_only())
 
   # check for null mods folder
@@ -77,22 +77,22 @@ func _ready() -> void:
 
     # check for manifest.json
     if !mod.file_exists("manifest.json"):
-      Logging.write("%s doesn't have a manifest.json; skipped" % MODS_DIR.path_join(modfolder), manifest, Logging.Levels.DEBUG)
+      Logging.write("%s doesn't have a manifest.json; skipped" % MODS_DIR.path_join(modfolder), manifest, Logging.Levels.WARNING)
       continue
 
     # check for mods with no mods
     if !mod.file_exists("main.gd"):
-      Logging.write("%s doesn't have a main.gd; skipped" % MODS_DIR.path_join(modfolder), manifest, Logging.Levels.DEBUG)
+      Logging.write("%s doesn't have a main.gd; skipped" % MODS_DIR.path_join(modfolder), manifest, Logging.Levels.WARNING)
       continue
 
     # check for correct classes
     var mod_script: GDScript = load(MODS_DIR.path_join(modfolder).path_join("main.gd"))
-    if mod_script.get_base_script() == null or mod_script.get_base_script().get_global_name() != "Mod":
-      Logging.write("%s is not of type Mod; skipped" % MODS_DIR.path_join(modfolder), manifest, Logging.Levels.DEBUG)
+    if mod_script.get_base_script() == null or mod_script.get_base_script().get_global_name() != "GrTM":
+      Logging.write("%s is not of type GrTM; skipped" % MODS_DIR.path_join(modfolder), manifest, Logging.Levels.WARNING)
       continue
 
     # load mod
-    var mod_instance: Node = mod_script.new()
+    var mod_instance: GrTM = mod_script.new()
 
     # inject some variables into the mod's code
     var mod_mnf := FileAccess.open(MODS_DIR.path_join(modfolder).path_join("manifest.json"), FileAccess.READ)
@@ -102,24 +102,25 @@ func _ready() -> void:
       mod_instance.manifest.semver[i] = int(mod_instance.manifest.semver[i])
     mod_mnf.close()
 
-    # tell everyone a mod has LOADED, not INSTANTIATED
+    # tell everyone a mod has prepared for instantiation
     mod_loaded.emit(mod_instance)
-    Logging.write("Prepared %s" % mod_instance.manifest.codename, manifest)
+    Logging.write("Prepared %s" % mod_instance.manifest.codename, manifest, Logging.Levels.DEBUG)
 
   # check for conflicts
   var tounload: Array[String]
-  for mod: Mod in loadedmods.values():
+  for mod: GrTM in loadedmods.values():
     for conflict: String in mod.manifest.get("conflict", []):
       if conflict in loadedmods:
-        Logging.write("%s conflicts with %s, resolve ASAP (first mod removed)" % [conflict, mod.Manifest.codename], manifest, Logging.Levels.ERROR)
-        tounload.append(conflict)
+        Logging.write("%s conflicts with %s, resolve ASAP (unload pending on second mod)" % [conflict, mod.manifest.codename], manifest, Logging.Levels.ERROR)
+        tounload.append(mod.manisfest.codename)
   for mod: String in tounload:
     mod_unloaded.emit(loadedmods[mod])
     loadedmods.erase(mod)
 
   # tell everyone a mod has instantiated
-  for mod: Mod in loadedmods.values():
+  for mod: GrTM in loadedmods.values():
     Logging.write("Loaded %s" % mod.manifest.codename, manifest)
     get_tree().root.add_child(mod)
 
   all_done.emit()
+  Logging.write("Done loading :D GLHF", manifest)
