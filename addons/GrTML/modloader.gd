@@ -13,7 +13,7 @@ const manifest: Dictionary = {
   "name": "Gregory Thedore\'s Modloader",
   "author": "greg0rygreg",
   "codename": "greg0rygreg-GrTML",
-  "semver": [0,6,0],
+  "semver": [0,6,1],
   "description": "Barebones-ish modloader for Godot"
 }
 var loadedmods: Dictionary[String, GrTM]
@@ -77,7 +77,7 @@ func _ready() -> void:
   for modfolder: String in mods:
     # check for disabled mods
     if modfolder.begins_with("_"):
-      Logging.write("%s starts with underscore; skipped" % MODS_DIR.path_join(modfolder), manifest, Logging.Levels.DEBUG)
+      Logging.write("%s starts with underscore (means disabled); skipped" % MODS_DIR.path_join(modfolder), manifest, Logging.Levels.DEBUG)
       continue
 
     var mod := DirAccess.open(MODS_DIR.path_join(modfolder))
@@ -104,6 +104,13 @@ func _ready() -> void:
     # inject some variables into the mod's code
     var mod_mnf := FileAccess.open(MODS_DIR.path_join(modfolder).path_join("manifest.json"), FileAccess.READ)
     mod_instance.manifest = JSON.parse_string(mod_mnf.get_as_text())
+    
+    if mod_instance.manifest.codename in loadedmods:
+      Logging.write("%s is already loaded or has a duplicate codename; skipped", manifest, Logging.Levels.WARNING)
+      mod_mnf.close()
+      mod_instance.queue_free()
+      continue
+    
     # yeah....
     for i in range(len(mod_instance.manifest.semver)):
       mod_instance.manifest.semver[i] = int(mod_instance.manifest.semver[i])
