@@ -13,7 +13,7 @@ config_version=5
 config/name="GrTML test project"
 run/main_scene="uid://bkn3dpujfb01j"
 config/features=PackedStringArray("4.8", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://5fltasnbefqt"
 
 [autoload]
 
@@ -28,9 +28,13 @@ window/stretch/aspect="expand"
 
 project/assembly_name="Greg Modloader test project"
 
+[editor]
+
+run/main_run_args="-- --grtlog-debug"
+
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/GTML/plugin.cfg", "res://addons/GrTML/plugin.cfg")
+enabled=PackedStringArray("res://addons/GrTML/plugin.cfg")
 
 [physics]
 

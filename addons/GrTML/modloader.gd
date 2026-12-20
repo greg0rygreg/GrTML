@@ -34,14 +34,21 @@ class Logging:
   }
 
   ## Logs to console
-  static func write(what: String, manifest: Dictionary, level: Levels = Levels.INFO) -> void:
+  ##
+  ## [code]force_print[/code] forces the function to print whatever it took as parameters
+  ## independent of other sources (such as [code]--grtlog-debug[/code] or [code]--grtlog-nowarn[/code])
+  static func write(what: String, manifest: Dictionary, level: Levels = Levels.INFO, force_print: bool = false) -> void:
+    if !force_print:
+      if "--grtlog-debug" not in OS.get_cmdline_user_args() and level == Levels.DEBUG: return
+      if "--grtlog-nowarn" in OS.get_cmdline_user_args() and level == Levels.WARNING: return
+    
     print_rich("%s[b]%s[/b] | %s (%s) :: %s%s" % [
       ["", "[color=cyan]", "[color=yellow]", "[color=red]"][level as int],
       ["INFO", "DEBUG", "WARN", "ERROR"][level as int],
       manifest.name,
       manifest.codename,
       what,
-      ["", "[/color]", "[/color]", "[/color]"][level as int]
+      "[/color]" if (level as int) else ""
     ])
 
 func _ready() -> void:
@@ -50,10 +57,10 @@ func _ready() -> void:
 
   # check for no mods mode
   if "--no-mods" in OS.get_cmdline_user_args():
-    Logging.write("No Mods enabled :(", manifest, Logging.Levels.DEBUG)
+    Logging.write("No Mods enabled :(", manifest, Logging.Levels.DEBUG, true)
     return
 
-  Logging.write("Hello world! Mods directory is currently set to %s" % MODS_DIR, manifest, Logging.Levels.DEBUG)
+  Logging.write("Hello world! Mods directory is currently set to %s" % MODS_DIR, manifest)
 
   # signal shenanigans
   mod_loaded.connect(func(mod: GrTM): loadedmods[mod.manifest.codename] = mod)
@@ -101,6 +108,7 @@ func _ready() -> void:
     for i in range(len(mod_instance.manifest.semver)):
       mod_instance.manifest.semver[i] = int(mod_instance.manifest.semver[i])
     mod_mnf.close()
+    mod_instance.manifest.make_read_only()
 
     # tell everyone a mod has prepared for instantiation
     mod_loaded.emit(mod_instance)
