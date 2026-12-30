@@ -35,4 +35,4 @@ var Logging := GrTML.Logging
 ## Same as [code]get_tree().root[/code]
 @onready var troot := get_tree().root
 ## The folder where your mod lives
-@onready var mod_folder: String = get_script().resource_path.get_base_dir()
+var mod_folder: String

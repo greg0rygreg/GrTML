@@ -13,7 +13,7 @@ const manifest: Dictionary = {
   "name": "Gregory Thedore\'s Modloader",
   "author": "greg0rygreg",
   "codename": "greg0rygreg-GrTML",
-  "semver": [0,6,1],
+  "semver": [0,6,2],
   "description": "Barebones-ish modloader for Godot"
 }
 var loadedmods: Dictionary[String, GrTM]
@@ -116,6 +116,7 @@ func _ready() -> void:
       mod_instance.manifest.semver[i] = int(mod_instance.manifest.semver[i])
     mod_mnf.close()
     mod_instance.manifest.make_read_only()
+    mod_instance.mod_folder = MODS_DIR.path_join(modfolder)
 
     # tell everyone a mod has prepared for instantiation
     mod_loaded.emit(mod_instance)

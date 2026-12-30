@@ -5,3 +5,5 @@
 # MY ignores
 *.csproj.old*
 *.zip
+addons/GrTML/LICENSE
+addons/GrTML/README.md
